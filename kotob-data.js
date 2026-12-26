@@ -42,6 +42,20 @@ const KOTOB = {
       cover: ""
     },
     {
+      show: true, cat: "quran", color: ["#163d2f", "#2e7459"],
+      title: "علوم القرآن", author: "الدكتور عبدالله محمود شحاته", pages: 408, lang: "ar",
+      desc: "كتاب في علوم القرآن الكريم يتناول أبرز مباحثه وقضاياه، للدكتور عبدالله محمود شحاته.",
+      file: "quran-sciences.pdf",
+      cover: ""
+    },
+    {
+      show: true, cat: "fiqh", color: ["#2f4a6b", "#15263a"],
+      title: "عمدة الفقه في المذهب الحنبلي", author: "موفق الدين ابن قدامة المقدسي", pages: 176, lang: "ar",
+      desc: "متن فقهي مختصر في المذهب الحنبلي، لابن قدامة المقدسي، تحقيق أحمد محمد عزوز.",
+      file: "fiqh-umdah.pdf",
+      cover: ""
+    },
+    {
       show: false, cat: "seerah", color: ["#1f6f55", "#0b3b2c"],
       title: "رحلة في السيرة", author: "مؤلف تجريبي", pages: 210, lang: "ar",
       desc: "قراءة ميسّرة في سيرة النبي ﷺ ومواقفه، مع دروس عملية لكل مرحلة.",
