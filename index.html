@@ -39,10 +39,10 @@
 
   /* الإشعارات */
   .ticker { background: var(--primary); color: #fff; overflow: hidden; white-space: nowrap; font-size: .9rem; }
-  .ticker-track { display: inline-block; padding: 8px 0; animation: scroll 38s linear infinite; }
+  .ticker-track { display: inline-block; padding: 8px 0; white-space: nowrap; animation: tick 22s linear infinite; }
   .ticker-track span { margin-inline: 40px; }
   .ticker-track span::before { content: "✦"; color: var(--gold-2); margin-inline-end: 12px; }
-  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(50%); } }
+  @keyframes tick { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
 
   /* الهيدر */
   header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px) saturate(140%); background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -243,6 +243,14 @@
   .reader-dl { padding: 9px 16px; font-size: .9rem; }
   .reader-frame { flex: 1; width: 100%; border: 0; background: #fff; }
   .reader-note { text-align: center; font-size: .82rem; color: var(--muted); padding: 6px; background: var(--surface); }
+
+  .socials { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .socials a { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: .9rem; }
+  .socials a:hover { border-color: var(--gold-2); color: var(--gold-2); }
+  .about-text { max-width: 820px; margin: 0 auto; line-height: 1.9; }
+  .about-text h3 { color: var(--primary); margin: 22px 0 8px; font-size: 1.2rem; }
+  .about-text ul { padding-inline-start: 20px; }
+  .about-text li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -355,14 +363,35 @@
   </section>
 </main>
 
+<section id="policy" class="wrap" style="padding-top:70px">
+  <div class="section-head reveal"><span class="kicker">معلومات</span><h2>عن الموقع وسياسة الخصوصية</h2></div>
+  <div class="about-text reveal">
+    <h3>عن المكتبة</h3>
+    <p>مكتبة إسلامية رقمية تهدف إلى نشر الكتب النافعة في العقيدة والفقه والتفسير والحديث والسيرة والتاريخ والأخلاق، وكتب للأطفال، مجاناً لكل قارئ. تُختار الكتب بعناية، ويُذكر مؤلفها ومحققها عند الإمكان.</p>
+    <h3>كيف يعمل التنزيل والقراءة؟</h3>
+    <p>زر <b>قراءة</b> يفتح الكتاب داخل الصفحة نفسها، دون تنزيل. أما زر <b>تنزيل</b> فيحفظ ملف الكتاب (PDF) على جهازك، ويمكنك قراءته لاحقاً دون اتصال بالإنترنت.</p>
+    <h3>سياسة الخصوصية</h3>
+    <ul>
+      <li>لا نطلب منك إنشاء حساب، ولا نجمع اسمك أو بريدك دون إذنك.</li>
+      <li>المفضلة وتفضيل الوضع الليلي تُحفظ في متصفحك فقط، ولا تُرسل إلى أي خادم.</li>
+      <li>الموقع مستضاف على GitHub Pages، وقد تسجّل الخدمة بيانات تقنية عامة مثل نوع المتصفح، وذلك وفق سياستها.</li>
+      <li>لا نبيع بياناتك ولا نعرضك على جهات إعلانية.</li>
+      <li>إن أرسلت رسالة من نموذج التواصل، فإنها تُستخدم فقط للرد عليك.</li>
+    </ul>
+    <h3>حقوق النشر</h3>
+    <p>نحرص على نشر الكتب المسموح بنشرها. وإن كنت صاحب حق في كتاب موجود، فتواصل معنا لإزالته فوراً.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <div class="brand" style="color:#fff"><span class="brand-mark">ك</span><span id="footName">كتب الإسلام</span></div>
         <p style="margin-top:14px;max-width:360px">مكتبة إسلامية رقمية للقراءة والتنزيل المجاني.</p>
+        <div class="socials" id="socials"></div>
       </div>
-      <div><h5>روابط</h5><ul><li><a href="#books">الكتب</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#about">عن الموقع</a></li></ul></div>
+      <div><h5>روابط</h5><ul><li><a href="#books">الكتب</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#policy">عن الموقع والخصوصية</a></li></ul></div>
       <div><h5>تواصل</h5><ul><li><a href="#contact">نموذج التواصل</a></li></ul></div>
     </div>
     <div class="copy">© كتب الإسلام. جميع الحقوق محفوظة.</div>
@@ -405,11 +434,15 @@
   const isFav = b => getFavs().includes(bookId(b));
   const flash = msg => { const f = $('#flash'); f.textContent = msg; f.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('show'), 2200); };
 
+  // روابط التواصل من ملف البيانات
+  const SOCIAL_LABELS = { instagram:'إنستغرام', tiktok:'تيك توك', youtube:'يوتيوب', x:'X', whatsapp:'واتساب', facebook:'فيسبوك' };
+  $('#socials').innerHTML = Object.entries(D.SOCIAL || {}).filter(([k,v]) => v && SOCIAL_LABELS[k]).map(([k,v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${SOCIAL_LABELS[k]}</a>`).join('');
+
   // الشريط والأسماء
   $('#siteName').textContent = D.siteName;
   $('#footName').textContent = D.siteName;
   const notices = D.NOTICES.filter(n => n.show).map(n => `<span>${esc(n.text)}</span>`).join('');
-  $('#tickerTrack').innerHTML = notices + notices;
+  $('#tickerTrack').innerHTML = notices;
 
   // الواجهة ثلاثية الأبعاد
   $('#shelf').innerHTML = visible().slice(0, 3).map(b => `
