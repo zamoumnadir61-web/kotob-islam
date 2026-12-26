@@ -208,4 +208,389 @@
   footer a:hover { color: var(--gold-2); }
   .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .9rem; }
 
-  .reveal { opacity: 0; transform: translateY(30px); transition: opac
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; text-align: center; }
+    .hero p.lead, .search-hero { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .shelf { height: 300px; transform: scale(.8); }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: -40px; }
+    .cats { grid-template-columns: repeat(2, 1fr); }
+    .about, .contact-box { grid-template-columns: 1fr; }
+    .menu { display: none; }
+    .menu.open { display: flex; flex-direction: column; position: absolute; top: 74px; inset-inline: 0; background: var(--surface-solid); padding: 12px 4%; border-bottom: 1px solid var(--border); }
+    .burger { display: grid; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .cats { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
+    .card-inner { padding: 12px; }
+    .card h3 { font-size: .98rem; }
+    .card-actions { grid-template-columns: 1fr; }
+    .contact-info, .contact-form { padding: 26px; }
+    .stat strong { font-size: 1.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* القارئ المدمج */
+  .reader { position: fixed; inset: 0; z-index: 120; display: none; flex-direction: column; background: var(--bg); }
+  .reader.open { display: flex; animation: fade .3s; }
+  .reader-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .reader-title { flex: 1; font-weight: 800; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reader-dl { padding: 9px 16px; font-size: .9rem; }
+  .reader-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+  .reader-note { text-align: center; font-size: .82rem; color: var(--muted); padding: 6px; background: var(--surface); }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="brand-mark">ك</span><span id="siteName">كتب الإسلام</span></a>
+    <nav class="menu" id="menu">
+      <a href="#books">الكتب</a>
+      <a href="#cats">الأقسام</a>
+      <a href="#about">عن الموقع</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <button class="icon-btn" id="favHeader" aria-label="favorites" title="المفضلة">♡<span class="fav-count" id="favCount">0</span></button>
+    <button class="icon-btn" id="themeBtn" aria-label="theme" title="الوضع الليلي">🌙</button>
+    <button class="icon-btn burger" id="burger" aria-label="menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-star"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="bism">بسم الله الرحمن الرحيم</div>
+        <h1>اقرأ، وتعلّم، <em>وتدبّر</em></h1>
+        <p class="lead">مكتبة إسلامية مختارة في القرآن وعلومه والسيرة والفقه والعقيدة والأخلاق، مع كتب للأطفال، وتنزيل مجاني لكل كتاب.</p>
+        <div class="hero-cta">
+          <a href="#books" class="btn btn-gold">تصفّح الكتب</a>
+          <a href="#contact" class="btn btn-glass">اقترح كتاباً</a>
+        </div>
+        <form class="search-hero" onsubmit="event.preventDefault(); document.getElementById('books').scrollIntoView({behavior:'smooth'});">
+          <input id="q" type="search" placeholder="ابحث عن كتاب أو مؤلف...">
+          <button type="submit">بحث</button>
+        </form>
+      </div>
+      <div class="shelf" aria-hidden="true" id="shelf"></div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div class="stat"><strong id="sBooks">0</strong><span>كتاب</span></div>
+    <div class="stat"><strong id="sCats">0</strong><span>تصنيفات</span></div>
+    <div class="stat"><strong id="sFav">0</strong><span>في مفضلتك</span></div>
+    <div class="stat"><strong>24/7</strong><span>وصول دائم</span></div>
+  </div>
+
+  <section id="books" class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">المكتبة</span>
+      <h2>الكتب المختارة</h2>
+      <p>تصفّح حسب التصنيف، أو ابحث بالعنوان أو المؤلف، واحفظ ما يعجبك في المفضلة.</p>
+    </div>
+    <div class="tools">
+      <div class="filters" id="filters"></div>
+      <select class="sort" id="sort" aria-label="sort">
+        <option value="default">الترتيب الافتراضي</option>
+        <option value="title">حسب العنوان</option>
+        <option value="pages">الأقصر أولاً</option>
+        <option value="pagesDesc">الأطول أولاً</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="cats" class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">الأقسام</span>
+      <h2>استكشف حسب اهتمامك</h2>
+    </div>
+    <div class="cats" id="catCards"></div>
+  </section>
+
+  <section id="about" class="wrap about">
+    <div class="reveal">
+      <span class="kicker">عن الموقع</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;color:var(--primary);margin-bottom:14px">رسالتنا أن يصل العلم النافع إلى كل بيت</h2>
+      <p style="color:var(--muted)">نختار الكتب بعناية، ونرتبها لتسهل على القارئ الوصول إلى ما يحتاجه، مع احترام حقوق المؤلفين والناشرين.</p>
+      <div class="feat">
+        <div class="feat-item"><i>✓</i><div><b>محتوى مختار بعناية</b><span>كل كتاب يُراجع قبل إضافته.</span></div></div>
+        <div class="feat-item"><i>♡</i><div><b>مفضلة محفوظة</b><span>تبقى كتبك المفضلة في متصفحك حتى تعود إليها.</span></div></div>
+        <div class="feat-item"><i>⤓</i><div><b>تنزيل مباشر</b><span>احصل على الكتاب بضغطة واحدة.</span></div></div>
+      </div>
+    </div>
+    <div class="quote-box reveal">
+      <blockquote>﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴾</blockquote>
+      <cite>سورة العلق</cite>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <div class="contact-box reveal">
+      <div class="contact-info">
+        <h3>تواصل معنا</h3>
+        <p>أرسل اقتراحك لإضافة كتاب، أو استفسارك، وسنرد عليك في أقرب وقت.</p>
+      </div>
+      <form class="contact-form" id="form">
+        <input required placeholder="الاسم">
+        <input required type="email" placeholder="البريد الإلكتروني">
+        <textarea required placeholder="رسالتك"></textarea>
+        <button class="btn btn-primary" type="submit">إرسال</button>
+        <div class="toast" id="toast">جزاك الله خيراً، تم استلام رسالتك.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff"><span class="brand-mark">ك</span><span id="footName">كتب الإسلام</span></div>
+        <p style="margin-top:14px;max-width:360px">مكتبة إسلامية رقمية للقراءة والتنزيل المجاني.</p>
+      </div>
+      <div><h5>روابط</h5><ul><li><a href="#books">الكتب</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#about">عن الموقع</a></li></ul></div>
+      <div><h5>تواصل</h5><ul><li><a href="#contact">نموذج التواصل</a></li></ul></div>
+    </div>
+    <div class="copy">© كتب الإسلام. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="icon-btn modal-close" id="modalClose" aria-label="close">✕</button>
+    <div class="modal-cover" id="mCover"></div>
+    <div class="modal-info" id="mInfo"></div>
+  </div>
+</div>
+
+<div class="reader" id="reader" role="dialog" aria-modal="true">
+  <div class="reader-bar">
+    <button class="icon-btn" id="readerClose" aria-label="close">✕</button>
+    <span class="reader-title" id="readerTitle"></span>
+    <a class="btn btn-primary reader-dl" id="readerDl" href="#" download>⤓ تنزيل</a>
+  </div>
+  <iframe class="reader-frame" id="readerFrame" title="reader"></iframe>
+  <p class="reader-note">إن لم يظهر الكتاب هنا، استخدم زر التنزيل لفتحه.</p>
+</div>
+
+<button class="to-top" id="toTop" aria-label="top">↑</button>
+<div class="flash" id="flash"></div>
+
+<script src="kotob-data.js"></script>
+<script>
+  const D = KOTOB;
+  const KEY_FAV = 'kotob_favs', KEY_THEME = 'kotob_theme';
+  let cat = 'all', q = '', sortBy = 'default', onlyFav = false;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const visible = () => D.BOOKS.filter(b => b.show);
+  const bg = b => `linear-gradient(160deg, ${b.color[0]}, ${b.color[1]})`;
+  const bookId = b => b.title; // المعرّف لحفظ المفضلة
+  const getFavs = () => { try { return JSON.parse(localStorage.getItem(KEY_FAV)) || []; } catch { return []; } };
+  const setFavs = arr => { try { localStorage.setItem(KEY_FAV, JSON.stringify(arr)); } catch {} };
+  const isFav = b => getFavs().includes(bookId(b));
+  const flash = msg => { const f = $('#flash'); f.textContent = msg; f.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('show'), 2200); };
+
+  // الشريط والأسماء
+  $('#siteName').textContent = D.siteName;
+  $('#footName').textContent = D.siteName;
+  const notices = D.NOTICES.filter(n => n.show).map(n => `<span>${esc(n.text)}</span>`).join('');
+  $('#tickerTrack').innerHTML = notices + notices;
+
+  // الواجهة ثلاثية الأبعاد
+  $('#shelf').innerHTML = visible().slice(0, 3).map(b => `
+    <div class="shelf-book" style="background:${bg(b)}">
+      <small>${esc(D.CATEGORIES[b.cat]?.name || '')}</small>
+      <span>${esc(b.title)}</span>
+      <small>${esc(b.author)}</small>
+    </div>`).join('');
+
+  // الأقسام
+  $('#catCards').innerHTML = Object.entries(D.CATEGORIES).map(([k, c]) => `
+    <div class="cat reveal" data-go="${k}">
+      <div class="i">${c.icon}</div>
+      <h3>${esc(c.name)}</h3>
+      <p>${visible().filter(b => b.cat === k).length} كتاب</p>
+    </div>`).join('');
+  document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => {
+    cat = el.dataset.go; onlyFav = false; renderFilters(); renderBooks(); $('#books').scrollIntoView({behavior:'smooth'});
+  });
+
+  // الفلاتر
+  function renderFilters() {
+    const favN = visible().filter(isFav).length;
+    const keys = ['all', ...Object.keys(D.CATEGORIES)];
+    $('#filters').innerHTML = keys.map(k => {
+      const n = k === 'all' ? visible().length : visible().filter(b => b.cat === k).length;
+      const label = k === 'all' ? 'الكل' : D.CATEGORIES[k].name;
+      return `<button class="chip ${!onlyFav && k === cat ? 'active' : ''}" data-cat="${k}">${label}<span class="n">${n}</span></button>`;
+    }).join('') + `<button class="chip fav-chip ${onlyFav ? 'active' : ''}" data-fav="1">♥ المفضلة<span class="n">${favN}</span></button>`;
+    document.querySelectorAll('.chip[data-cat]').forEach(c => c.onclick = () => { cat = c.dataset.cat; onlyFav = false; renderFilters(); renderBooks(); });
+    document.querySelector('[data-fav]').onclick = () => { onlyFav = !onlyFav; renderFilters(); renderBooks(); };
+  }
+
+  // الكتب
+  function renderBooks() {
+    const term = q.trim().toLowerCase();
+    let list = visible().filter(b => (cat === 'all' || b.cat === cat) && (!onlyFav || isFav(b)) &&
+      (!term || b.title.toLowerCase().includes(term) || b.author.toLowerCase().includes(term)));
+    if (sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
+    if (sortBy === 'pages') list.sort((a, b) => (a.pages || 0) - (b.pages || 0));
+    if (sortBy === 'pagesDesc') list.sort((a, b) => (b.pages || 0) - (a.pages || 0));
+
+    $('#grid').innerHTML = list.length ? list.map(b => {
+      const idx = D.BOOKS.indexOf(b);
+      const inner = b.cover
+        ? `<img src="${esc(b.cover)}" alt="">`
+        : `<span class="ico">${D.CATEGORIES[b.cat]?.icon || '📘'}</span><span class="ttl">${esc(b.title)}</span><small style="font-family:Cairo;font-size:.8rem;opacity:.85">${esc(b.author)}</small>`;
+      return `
+      <div class="card" data-i="${idx}">
+        <div class="card-inner">
+          <div class="cover" style="background:${bg(b)}">${inner}</div>
+          <button class="fav-btn ${isFav(b) ? 'on' : ''}" data-fav-i="${idx}" aria-label="favorite">${isFav(b) ? '♥' : '♡'}</button>
+          <span class="badge">${esc(D.CATEGORIES[b.cat]?.name || '')}</span>
+          <h3>${esc(b.title)}</h3>
+          <span class="by">المؤلف : ${esc(b.author)}${b.pages ? ' · ' + b.pages + ' صفحة' : ''}</span>
+          <span class="desc">${esc(b.desc)}</span>
+          <div class="card-actions">
+            <button class="btn btn-ghost" data-view="${idx}">التفاصيل</button>
+            <button class="btn btn-primary ${b.file ? '' : 'off'}" data-read="${idx}">قراءة</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('') : `<p class="empty">${onlyFav ? 'لم تضف أي كتاب إلى المفضلة بعد.' : 'لا توجد نتائج مطابقة.'}</p>`;
+
+    document.querySelectorAll('.card').forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 60));
+    document.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => openModal(+btn.dataset.view));
+    document.querySelectorAll('[data-fav-i]').forEach(btn => btn.onclick = () => toggleFav(+btn.dataset.favI, btn));
+    updateStats();
+  }
+
+  // المفضلة
+  function toggleFav(i, btn) {
+    const b = D.BOOKS[i];
+    let favs = getFavs();
+    const on = !favs.includes(bookId(b));
+    favs = on ? [...favs, bookId(b)] : favs.filter(x => x !== bookId(b));
+    setFavs(favs);
+    if (btn) { btn.classList.toggle('on', on); btn.textContent = on ? '♥' : '♡'; btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+    flash(on ? 'أضيف إلى المفضلة ♥' : 'أزيل من المفضلة');
+    updateStats(); renderFilters();
+    if (onlyFav && !on) renderBooks();
+  }
+  function updateStats() {
+    const favN = getFavs().length;
+    $('#favCount').textContent = favN;
+    $('#favCount').classList.toggle('show', favN > 0);
+    $('#sFav').textContent = favN;
+  }
+
+  // النافذة
+  let modalIdx = null;
+  function openModal(i) {
+    modalIdx = i;
+    const b = D.BOOKS[i];
+    $('#mCover').style.background = bg(b);
+    $('#mCover').innerHTML = b.cover ? `<img src="${esc(b.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` :
+      `<span>${esc(b.title)}</span><small style="font-family:Cairo;font-size:.8rem;opacity:.85">${esc(b.author)}</small>`;
+    $('#mInfo').innerHTML = `
+      <span class="badge">${esc(D.CATEGORIES[b.cat]?.name || '')}</span>
+      <h3 style="margin-top:10px">${esc(b.title)}</h3>
+      <div class="meta">المؤلف : ${esc(b.author)}${b.pages ? ' · ' + b.pages + ' صفحة' : ''}</div>
+      <p>${esc(b.desc)}</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary ${b.file ? '' : 'off'}" data-read="${i}">📖 قراءة</button><a class="btn btn-ghost ${b.file ? '' : 'off'}" href="${esc(b.file || '#')}" target="_blank" rel="noopener" download>⤓ تنزيل</a>
+        <button class="btn btn-ghost" id="mFav">${isFav(b) ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>
+        <button class="btn btn-ghost" id="mShare">↗ مشاركة</button>
+      </div>`;
+    $('#mFav').onclick = () => { toggleFav(i, null); $('#mFav').textContent = isFav(b) ? '♥ في المفضلة' : '♡ أضف للمفضلة'; };
+    $('#mShare').onclick = async () => {
+      const data = { title: b.title, text: `${b.title} - ${b.author}`, url: location.href.split('#')[0] + '#books' };
+      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); flash('تم نسخ الرابط'); } }
+      catch {}
+    };
+    $('#modal').classList.add('open');
+  }
+  // القارئ المدمج
+  function openReader(i) {
+    const b = D.BOOKS[i];
+    if (!b || !b.file) return;
+    $('#readerTitle').textContent = b.title;
+    $('#readerDl').href = b.file;
+    $('#readerFrame').src = b.file;
+    $('#reader').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReader() {
+    $('#reader').classList.remove('open');
+    $('#readerFrame').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  $('#readerClose').onclick = closeReader;
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-read]');
+    if (r) { e.preventDefault(); openReader(+r.dataset.read); }
+  });
+  const closeModal = () => $('#modal').classList.remove('open');
+  $('#modalClose').onclick = closeModal;
+  $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeReader(); } });
+
+  // البحث والترتيب
+  $('#q').oninput = e => { q = e.target.value; renderBooks(); };
+  $('#sort').onchange = e => { sortBy = e.target.value; renderBooks(); };
+
+  // المفضلة من الهيدر
+  $('#favHeader').onclick = () => { onlyFav = true; renderFilters(); renderBooks(); $('#books').scrollIntoView({behavior:'smooth'}); };
+
+  // الوضع الليلي (محفوظ)
+  function applyTheme(t) { document.documentElement.dataset.theme = t; $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
+  let savedTheme = null; try { savedTheme = localStorage.getItem(KEY_THEME); } catch {}
+  applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  $('#themeBtn').onclick = () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(t); try { localStorage.setItem(KEY_THEME, t); } catch {}
+  };
+
+  $('#burger').onclick = () => $('#menu').classList.toggle('open');
+  $('#form').onsubmit = e => { e.preventDefault(); const t = $('#toast'); t.classList.add('show'); e.target.reset(); setTimeout(() => t.classList.remove('show'), 4000); };
+
+  // شريط التقدم وزر الأعلى
+  addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    $('#progress').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    $('#toTop').classList.toggle('show', scrollY > 600);
+  }, { passive: true });
+  $('#toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+  // عدادات
+  function countUp(el, target) { let n = 0; const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 110); }
+
+  // الظهور عند التمرير
+  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15 });
+  function observeReveal() { document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
+
+  // البدء
+  renderFilters();
+  renderBooks();
+  updateStats();
+  countUp($('#sBooks'), visible().length);
+  countUp($('#sCats'), Object.keys(D.CATEGORIES).length);
+  observeReveal();
+</script>
+</body>
+</html>
