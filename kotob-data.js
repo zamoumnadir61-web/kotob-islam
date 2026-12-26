@@ -56,6 +56,20 @@ const KOTOB = {
       cover: ""
     },
     {
+      show: true, cat: "aqeedah", color: ["#4a3b1e", "#1e170a"],
+      title: "كتاب التوحيد", author: "الإمام محمد بن عبد الوهاب", pages: 153, lang: "ar",
+      desc: "كتاب التوحيد الذي هو حق الله على العبيد، لمحمد بن عبد الوهاب رحمه الله، في بيان أصل الدين وتوحيد العبادة.",
+      file: "tawheed.pdf",
+      cover: ""
+    },
+    {
+      show: true, cat: "kids", color: ["#0d2340", "#050d1c"],
+      title: "أبناء القمر السبعة", author: "حسنين الخالدي", pages: 169, lang: "ar",
+      desc: "قصة خيالية للأطفال عن أبناء القمر السبعة، ومغامراتهم في عوالم مليئة بالعجائب.",
+      file: "seven-moon-sons.pdf",
+      cover: ""
+    },
+    {
       show: false, cat: "seerah", color: ["#1f6f55", "#0b3b2c"],
       title: "رحلة في السيرة", author: "مؤلف تجريبي", pages: 210, lang: "ar",
       desc: "قراءة ميسّرة في سيرة النبي ﷺ ومواقفه، مع دروس عملية لكل مرحلة.",
