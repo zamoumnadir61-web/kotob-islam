@@ -32,14 +32,14 @@ const KOTOB = {
       title: "الرحيق المختوم", author: "صفي الرحمن المباركفوري", pages: 460, lang: "ar",
       desc: "سيرة نبوية شاملة للنبي ﷺ، نالت المركز الأول في مسابقة رابطة العالم الإسلامي للسيرة النبوية.",
       file: "alrraheq_almakhtom_new.pdf",
-      cover: "cover-original.jpg"
+      cover: ""
     },
     {
       show: true, cat: "akhlaq", color: ["#14493a", "#0a2a20"],
       title: "رياض الصالحين", author: "الإمام النووي", pages: 679, lang: "ar",
       desc: "مختارات من أحاديث النبي ﷺ في الآداب والأخلاق والعبادات، جمعها الإمام يحيى بن شرف النووي، وعني بها الدكتور عبدالله التركي.",
       file: "riyadh-assalihin.pdf",
-      cover: "riyadh-cover.jpg"
+      cover: ""
     },
     {
       show: false, cat: "seerah", color: ["#1f6f55", "#0b3b2c"],
