@@ -2,9 +2,10 @@
   ============================================================
   بيانات موقع كتب الإسلام: الملف الوحيد الذي تديره.
   - إضافة كتاب: انسخ كتلة من BOOKS وعدّل بياناتها.
-  - الملف (file): اسم ملف PDF الموجود بجانب index.html في المستودع.
-  - الغلاف (cover): اسم ملف صورة الغلاف الموجود بجانب index.html.
+  - الملف (file): اسم ملف PDF المرفوع بجانب index.html في المستودع، مثل: "كتاب.pdf"
+    أو رابط مباشر لملف على الإنترنت.
   - لإخفاء كتاب مؤقتاً: show: false
+  - التصنيفات: quran | seerah | fiqh | aqeedah | akhlaq | kids
   ============================================================
 */
 
@@ -31,43 +32,56 @@ const KOTOB = {
       title: "الرحيق المختوم", author: "صفي الرحمن المباركفوري", pages: 460, lang: "ar",
       desc: "سيرة نبوية شاملة للنبي ﷺ، نالت المركز الأول في مسابقة رابطة العالم الإسلامي للسيرة النبوية.",
       file: "alrraheq_almakhtom_new.pdf",
-      cover: "cover-v2.jpg"
+      cover: "cover-original.jpg"
+    },
+    {
+      show: true, cat: "akhlaq", color: ["#14493a", "#0a2a20"],
+      title: "رياض الصالحين", author: "الإمام النووي", pages: 679, lang: "ar",
+      desc: "مختارات من أحاديث النبي ﷺ في الآداب والأخلاق والعبادات، جمعها الإمام يحيى بن شرف النووي، وعني بها الدكتور عبدالله التركي.",
+      file: "riyadh-assalihin.pdf",
+      cover: "riyadh-cover.jpg"
     },
     {
       show: false, cat: "seerah", color: ["#1f6f55", "#0b3b2c"],
       title: "رحلة في السيرة", author: "مؤلف تجريبي", pages: 210, lang: "ar",
       desc: "قراءة ميسّرة في سيرة النبي ﷺ ومواقفه، مع دروس عملية لكل مرحلة.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     },
     {
       show: false, cat: "aqeedah", color: ["#b8922f", "#6e5216"],
       title: "أركان الإيمان", author: "مؤلف تجريبي", pages: 96, lang: "ar",
       desc: "شرح مبسط لأركان الإيمان الستة بأسلوب واضح ومختصر.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     },
     {
       show: false, cat: "akhlaq", color: ["#7a4a6a", "#3d2236"],
       title: "آداب المسلم اليومية", author: "مؤلف تجريبي", pages: 130, lang: "ar",
       desc: "آداب في المعاملة والكلام والسلوك تستطيع تطبيقها كل يوم.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     },
     {
       show: false, cat: "quran", color: ["#163d2f", "#2e7459"],
       title: "مدخل إلى علوم القرآن", author: "مؤلف تجريبي", pages: 180, lang: "ar",
       desc: "تعريف بأهم علوم القرآن الكريم، مناسب للمبتدئين.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     },
     {
       show: false, cat: "fiqh", color: ["#2f4a6b", "#15263a"],
       title: "فقه العبادات الميسّر", author: "مؤلف تجريبي", pages: 240, lang: "ar",
       desc: "أحكام الطهارة والصلاة والصيام بأسلوب سهل وأمثلة تطبيقية.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     },
     {
       show: false, cat: "kids", color: ["#e0a526", "#a86f0c"],
       title: "قصص الأنبياء للصغار", author: "مؤلف تجريبي", pages: 60, lang: "ar",
       desc: "قصص مصوّرة وممتعة تغرس القيم في نفوس الأطفال.",
-      file: "", cover: ""
+      file: "",
+      cover: ""
     }
   ]
 };
