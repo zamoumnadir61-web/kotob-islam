@@ -23,7 +23,20 @@ const KOTOB = {
     fiqh:    { name: "الفقه", icon: "⚖️" },
     aqeedah: { name: "العقيدة", icon: "🌙" },
     akhlaq:  { name: "الأخلاق والرقائق", icon: "🌿" },
-    kids:    { name: "للأطفال", icon: "🧸" }
+    kids:    { name: "للأطفال", icon: "🧸" },
+    tafsir:  { name: "التفسير", icon: "📜" },
+    hadith:  { name: "الحديث", icon: "📿" },
+    history: { name: "التاريخ", icon: "🏛️" }
+  },
+
+  // روابط التواصل: ضع رابط كل حساب، واتركه "" لإخفائه
+  SOCIAL: {
+    instagram: "https://www.instagram.com/nour_2k6/",
+    tiktok: "",
+    youtube: "",
+    x: "",
+    whatsapp: "",
+    facebook: ""
   },
 
   BOOKS: [
