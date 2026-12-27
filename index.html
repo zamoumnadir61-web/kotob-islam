@@ -2,628 +2,217 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>كتب الإسلام</title>
-<meta name="description" content="مكتبة إسلامية مختارة: القرآن وعلومه، والسيرة، والفقه، والعقيدة، والأخلاق، وكتب للأطفال، مع تنزيل مجاني.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتب الإسلام | مكتبة رقمية</title>
+<meta name="description" content="مكتبة إسلامية رقمية مجانية: اقرأ الكتب ونزّلها.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f6f3ea; --surface: rgba(255,255,255,.75); --surface-solid: #ffffff;
-    --ink: #13231c; --muted: #5d6b63; --primary: #14493a; --primary-2: #1f7a5c;
-    --gold: #c39b3c; --gold-2: #f0d78c; --border: rgba(20,73,58,.12);
-    --shadow: 0 30px 60px -28px rgba(20,73,58,.45);
-    --glow: 0 0 0 1px rgba(195,155,60,.35), 0 20px 40px -20px rgba(195,155,60,.6);
-    --heart: #d1435b;
-  }
-  :root[data-theme="dark"] {
-    --bg: #09130f; --surface: rgba(23,36,30,.75); --surface-solid: #142019;
-    --ink: #eef4f0; --muted: #a2b5aa; --primary: #2e8b6c; --primary-2: #3fa982;
-    --gold: #e6c36a; --gold-2: #f6e3a7; --border: rgba(255,255,255,.08);
-    --shadow: 0 30px 60px -28px rgba(0,0,0,.8);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; overflow-x: hidden; transition: background .4s, color .4s; }
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; opacity: .05; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z M40 14 L66 40 L40 66 L14 40Z' fill='none' stroke='%2314493a' stroke-width='1'/%3E%3C/svg%3E");
-  }
-  a { color: inherit; text-decoration: none; }
-  button, input, select, textarea { font: inherit; }
-  .wrap { width: min(1180px, 92%); margin-inline: auto; }
-
-  /* شريط التقدم */
-  .progress { position: fixed; top: 0; inset-inline: 0; height: 3px; z-index: 200; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transform-origin: right; transform: scaleX(0); }
-
-  /* الإشعارات */
-  .ticker { background: var(--primary); color: #fff; overflow: hidden; white-space: nowrap; font-size: .9rem; }
-  .ticker-track { display: inline-block; padding: 8px 0; white-space: nowrap; animation: tick 22s linear infinite; }
-  .ticker-track span { margin-inline: 40px; }
-  .ticker-track span::before { content: "✦"; color: var(--gold-2); margin-inline-end: 12px; }
-  @keyframes tick { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
-
-  /* الهيدر */
-  header { position: sticky; top: 0; z-index: 60; backdrop-filter: blur(14px) saturate(140%); background: var(--surface); border-bottom: 1px solid var(--border); }
-  .nav { display: flex; align-items: center; gap: 14px; height: 74px; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 1.3rem; color: var(--primary); }
-  .brand-mark { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-2); background: linear-gradient(140deg, var(--primary), var(--primary-2)); box-shadow: var(--glow); transform: rotate(-6deg); transition: transform .4s; }
-  .brand:hover .brand-mark { transform: rotate(6deg) scale(1.05); }
-  .menu { display: flex; gap: 4px; margin-inline-start: auto; }
-  .menu a { padding: 8px 14px; border-radius: 10px; font-weight: 700; color: var(--muted); transition: .25s; }
-  .menu a:hover { color: var(--primary); background: rgba(195,155,60,.12); }
-  .icon-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); cursor: pointer; display: grid; place-items: center; font-size: 1.05rem; transition: .25s; position: relative; }
-  .icon-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
-  .fav-count { position: absolute; top: -6px; inset-inline-end: -6px; min-width: 20px; height: 20px; border-radius: 999px; background: var(--heart); color: #fff; font-size: .72rem; font-weight: 800; display: none; place-items: center; padding: 0 5px; }
-  .fav-count.show { display: grid; }
-  .burger { display: none; }
-
-  /* الواجهة */
-  .hero { position: relative; overflow: hidden; padding: 90px 0 110px; isolation: isolate; }
-  .hero-bg { position: absolute; inset: -20%; z-index: -1; background: radial-gradient(40% 50% at 80% 10%, rgba(195,155,60,.28), transparent 70%), radial-gradient(45% 55% at 10% 90%, rgba(31,122,92,.35), transparent 70%), linear-gradient(135deg, #0c2e24 0%, var(--primary) 60%, #1b5e4a 100%); animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-3%,2%,0) scale(1.06); } }
-  .hero-star { position: absolute; width: 380px; height: 380px; top: -120px; inset-inline-end: -110px; z-index: -1; opacity: .18; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,2 61,35 96,35 68,56 79,90 50,70 21,90 32,56 4,35 39,35' fill='none' stroke='%23f0d78c' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat; animation: spin 60s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; color: #fff; }
-  .bism { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--gold-2); margin-bottom: 14px; opacity: 0; animation: rise .9s .1s forwards; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.2; margin-bottom: 18px; opacity: 0; animation: rise .9s .25s forwards; }
-  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold-2), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero p.lead { font-size: 1.1rem; color: rgba(255,255,255,.85); max-width: 560px; margin-bottom: 30px; opacity: 0; animation: rise .9s .4s forwards; }
-  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: rise .9s .55s forwards; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 26px; border-radius: 14px; font-weight: 800; border: 0; cursor: pointer; transition: transform .25s, box-shadow .25s, background .25s; }
-  .btn:hover { transform: translateY(-3px); }
-  .btn-gold { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #1b1404; box-shadow: 0 14px 30px -12px rgba(195,155,60,.9); }
-  .btn-glass { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-ghost { background: transparent; color: var(--primary); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--gold); }
-  .btn.off { opacity: .45; pointer-events: none; }
-
-  .search-hero { margin-top: 34px; display: flex; align-items: center; gap: 10px; max-width: 540px; padding: 6px 6px 6px 16px; border-radius: 18px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px); opacity: 0; animation: rise .9s .7s forwards; }
-  .search-hero input { flex: 1; background: transparent; border: 0; outline: none; color: #fff; padding: 12px 4px; font-size: 1rem; }
-  .search-hero input::placeholder { color: rgba(255,255,255,.6); }
-  .search-hero button { background: var(--gold-2); color: #1b1404; border: 0; border-radius: 12px; padding: 11px 20px; font-weight: 800; cursor: pointer; }
-
-  .shelf { position: relative; height: 430px; perspective: 1400px; opacity: 0; animation: rise 1.1s .5s forwards; }
-  .shelf-book { position: absolute; width: 190px; height: 270px; border-radius: 6px 14px 14px 6px; color: #fff; padding: 22px 20px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Amiri', serif; font-size: 1.35rem; line-height: 1.4; box-shadow: 0 40px 60px -26px rgba(0,0,0,.7), inset 12px 0 0 rgba(0,0,0,.22); transform-style: preserve-3d; animation: float 7s ease-in-out infinite; }
-  .shelf-book::after { content: ""; position: absolute; inset: 10px 10px 10px 18px; border: 1px solid rgba(240,215,140,.45); border-radius: 4px; }
-  .shelf-book small { font-family: 'Cairo', sans-serif; font-size: .78rem; opacity: .8; }
-  .shelf-book:nth-child(1) { inset-inline-start: 4%; top: 40px; transform: rotateY(-16deg) rotateX(6deg); }
-  .shelf-book:nth-child(2) { inset-inline-start: 34%; top: 0; transform: rotateY(-8deg) rotateX(4deg); z-index: 2; animation-delay: -2s; }
-  .shelf-book:nth-child(3) { inset-inline-end: 4%; top: 80px; transform: rotateY(-22deg) rotateX(6deg); animation-delay: -4s; }
-  @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -14px; } }
-
-  section { padding: 96px 0 0; }
-  .section-head { text-align: center; margin-bottom: 46px; }
-  .kicker { display: inline-block; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-  .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 900; color: var(--primary); }
-  .section-head p { color: var(--muted); max-width: 560px; margin: 10px auto 0; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: -60px; position: relative; z-index: 3; }
-  .stat { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 26px 18px; text-align: center; box-shadow: var(--shadow); transition: transform .3s; }
-  .stat:hover { transform: translateY(-6px); }
-  .stat strong { display: block; font-size: 2.2rem; font-weight: 900; color: var(--primary); }
-  .stat span { color: var(--muted); font-weight: 700; font-size: .95rem; }
-
-  /* أدوات التحكم */
-  .tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 26px; }
-  .filters { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); font-weight: 700; transition: .3s; }
-  .chip:hover { border-color: var(--gold); }
-  .chip.active { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; border-color: transparent; box-shadow: 0 12px 24px -12px var(--primary); }
-  .chip .n { background: rgba(0,0,0,.08); border-radius: 999px; padding: 0 8px; font-size: .8rem; }
-  .chip.active .n { background: rgba(255,255,255,.2); }
-  .chip.fav-chip .n { background: rgba(209,67,91,.15); color: var(--heart); }
-  .sort { padding: 10px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink); cursor: pointer; outline: none; }
-  .sort:focus { border-color: var(--gold); }
-
-  /* البطاقات */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px 24px; }
-  .card { perspective: 1000px; opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
-  .card.in { opacity: 1; transform: none; }
-  .card-inner { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 18px; height: 100%; display: flex; flex-direction: column; gap: 12px; transition: transform .35s, box-shadow .35s; position: relative; }
-  .card-inner:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
-  .cover { aspect-ratio: 2/3; border-radius: 6px 14px 14px 6px; color: #fff; padding: 20px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Amiri', serif; font-size: 1.3rem; line-height: 1.4; box-shadow: inset 12px 0 0 rgba(0,0,0,.2), 0 20px 30px -18px rgba(0,0,0,.6); }
-  .cover::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.25), transparent 35%); pointer-events: none; }
-  .cover::after { content: ""; position: absolute; inset: 10px 10px 10px 18px; border: 1px solid rgba(240,215,140,.5); border-radius: 4px; }
-  .cover .ico { font-size: 1.6rem; position: relative; z-index: 1; }
-  .cover .ttl { position: relative; z-index: 1; }
-  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .fav-btn { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 2; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(0,0,0,.35); color: #fff; font-size: 1.1rem; cursor: pointer; transition: transform .25s; backdrop-filter: blur(4px); }
-  .fav-btn:hover { transform: scale(1.12); }
-  .fav-btn.on { color: #ff6b84; }
-  .fav-btn.pop { animation: pop .4s; }
-  @keyframes pop { 50% { transform: scale(1.35); } }
-  .badge { align-self: flex-start; font-size: .78rem; font-weight: 800; color: var(--primary); background: rgba(195,155,60,.18); padding: 3px 12px; border-radius: 999px; }
-  .card h3 { font-size: 1.1rem; font-weight: 800; line-height: 1.45; }
-  .card .by { color: var(--muted); font-size: .92rem; }
-  .card .desc { color: var(--muted); font-size: .9rem; flex: 1; }
-  .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .card-actions .btn { padding: 10px; font-size: .92rem; border-radius: 12px; }
-  .empty { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 40px 0; }
-
-  /* الأقسام */
-  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .cat { position: relative; overflow: hidden; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 24px; padding: 30px 26px; transition: transform .35s, box-shadow .35s; cursor: pointer; }
-  .cat::after { content: ""; position: absolute; inset-inline-end: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(195,155,60,.25), transparent 70%); transition: transform .5s; }
-  .cat:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-  .cat:hover::after { transform: scale(1.8); }
-  .cat .i { font-size: 2rem; margin-bottom: 12px; }
-  .cat h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
-  .cat p { color: var(--muted); font-size: .92rem; }
-
-  /* عن الموقع */
-  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-  .quote-box { position: relative; border-radius: 28px; padding: 50px 40px; color: #fff; overflow: hidden; background: linear-gradient(135deg, var(--primary), #0c2e24); box-shadow: var(--shadow); }
-  .quote-box::before { content: "﴿"; position: absolute; top: -30px; inset-inline-end: 18px; font-family: 'Amiri', serif; font-size: 12rem; opacity: .08; line-height: 1; }
-  .quote-box blockquote { font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 1.8; position: relative; }
-  .quote-box cite { display: block; margin-top: 18px; color: var(--gold-2); font-style: normal; font-weight: 800; }
-  .feat { display: grid; gap: 16px; margin-top: 26px; }
-  .feat-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--surface-solid); border: 1px solid var(--border); transition: .3s; }
-  .feat-item:hover { transform: translateX(-6px); border-color: var(--gold); }
-  .feat-item i { flex: 0 0 46px; height: 46px; display: grid; place-items: center; font-style: normal; font-size: 1.3rem; border-radius: 14px; background: rgba(195,155,60,.15); }
-  .feat-item b { display: block; font-weight: 800; }
-  .feat-item span { color: var(--muted); font-size: .92rem; }
-
-  /* التواصل */
-  .contact-box { display: grid; grid-template-columns: 1fr 1.2fr; background: var(--surface-solid); border: 1px solid var(--border); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
-  .contact-info { padding: 46px; background: linear-gradient(160deg, rgba(195,155,60,.2), rgba(195,155,60,.05)); }
-  .contact-info h3 { font-size: 1.6rem; font-weight: 900; color: var(--primary); margin-bottom: 10px; }
-  .contact-info p { color: var(--muted); }
-  .contact-form { padding: 46px; display: grid; gap: 14px; }
-  .contact-form input, .contact-form textarea { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); outline: none; transition: .25s; }
-  .contact-form input:focus, .contact-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(195,155,60,.18); }
-  .contact-form textarea { min-height: 120px; resize: vertical; }
-  .toast { display: none; padding: 12px 16px; border-radius: 12px; background: var(--primary); color: #fff; font-weight: 700; }
-  .toast.show { display: block; animation: rise .4s; }
-
-  /* النافذة */
-  .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(5,15,12,.6); backdrop-filter: blur(6px); }
-  .modal.open { display: flex; animation: fade .3s; }
-  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-  .modal-box { width: min(760px, 100%); max-height: 90vh; overflow: auto; background: var(--surface-solid); border-radius: 26px; padding: 30px; display: grid; grid-template-columns: 200px 1fr; gap: 26px; position: relative; box-shadow: 0 40px 80px -30px #000; animation: pop-in .4s cubic-bezier(.2,.8,.2,1); }
-  @keyframes pop-in { from { transform: scale(.92) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
-  .modal-close { position: absolute; top: 14px; inset-inline-end: 14px; }
-  .modal-cover { aspect-ratio: 2/3; border-radius: 8px 14px 14px 8px; color: #fff; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Amiri', serif; font-size: 1.3rem; box-shadow: inset 10px 0 0 rgba(0,0,0,.2); }
-  .modal-info h3 { font-size: 1.5rem; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
-  .modal-info .meta { color: var(--muted); margin-bottom: 14px; }
-  .modal-info p { margin-bottom: 20px; }
-  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  @media (max-width: 600px) { .modal-box { grid-template-columns: 1fr; } .modal-cover { width: 60%; margin-inline: auto; } }
-
-  /* زر العودة للأعلى */
-  .to-top { position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; border: 0; background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow); opacity: 0; transform: translateY(20px); transition: .35s; pointer-events: none; }
-  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
-
-  /* رسالة قصيرة */
-  .flash { position: fixed; bottom: 80px; inset-inline-start: 50%; transform: translateX(-50%) translateY(20px); background: var(--primary); color: #fff; padding: 10px 20px; border-radius: 999px; font-weight: 700; opacity: 0; transition: .35s; z-index: 150; pointer-events: none; white-space: nowrap; }
-  .flash.show { opacity: 1; transform: translateX(-50%); }
-
-  footer { margin-top: 110px; background: #0a2219; color: rgba(255,255,255,.75); padding: 60px 0 26px; }
-  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
-  footer h5 { color: #fff; margin-bottom: 14px; font-weight: 800; }
-  footer ul { list-style: none; display: grid; gap: 8px; }
-  footer a:hover { color: var(--gold-2); }
-  .copy { margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .9rem; }
-
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s, transform .8s; }
-  .reveal.in { opacity: 1; transform: none; }
-
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; text-align: center; }
-    .hero p.lead, .search-hero { margin-inline: auto; }
-    .hero-cta { justify-content: center; }
-    .shelf { height: 300px; transform: scale(.8); }
-    .stats { grid-template-columns: repeat(2, 1fr); margin-top: -40px; }
-    .cats { grid-template-columns: repeat(2, 1fr); }
-    .about, .contact-box { grid-template-columns: 1fr; }
-    .menu { display: none; }
-    .menu.open { display: flex; flex-direction: column; position: absolute; top: 74px; inset-inline: 0; background: var(--surface-solid); padding: 12px 4%; border-bottom: 1px solid var(--border); }
-    .burger { display: grid; }
-    .foot-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .cats { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; }
-    .card-inner { padding: 12px; }
-    .card h3 { font-size: .98rem; }
-    .card-actions { grid-template-columns: 1fr; }
-    .contact-info, .contact-form { padding: 26px; }
-    .stat strong { font-size: 1.8rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-
-  /* القارئ المدمج */
-  .reader { position: fixed; inset: 0; z-index: 120; display: none; flex-direction: column; background: var(--bg); }
-  .reader.open { display: flex; animation: fade .3s; }
-  .reader-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
-  .reader-title { flex: 1; font-weight: 800; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .reader-dl { padding: 9px 16px; font-size: .9rem; }
-  .reader-frame { flex: 1; width: 100%; border: 0; background: #fff; }
-  .reader-note { text-align: center; font-size: .82rem; color: var(--muted); padding: 6px; background: var(--surface); }
-
-  .socials { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-  .socials a { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: .9rem; }
-  .socials a:hover { border-color: var(--gold-2); color: var(--gold-2); }
-  .about-text { max-width: 820px; margin: 0 auto; line-height: 1.9; }
-  .about-text h3 { color: var(--primary); margin: 22px 0 8px; font-size: 1.2rem; }
-  .about-text ul { padding-inline-start: 20px; }
-  .about-text li { margin-bottom: 6px; }
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#141b26;--muted:#687081;--navy:#111d33;--accent:#c4612f;--sand:#e8dfcc;--line:#ded6c4}
+:root[data-theme=dark]{--bg:#0b111d;--card:#131c2d;--ink:#eef0f4;--muted:#99a3b5;--navy:#060a12;--accent:#e6895a;--sand:#1e2940;--line:#26324a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Amiri',serif;line-height:1.45}
+.wrap{width:min(1200px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{font-family:'Amiri';font-size:1.7rem;font-weight:700;white-space:nowrap}.logo b{color:var(--accent)}
+.search{flex:1;max-width:460px;margin-inline:auto}
+.search input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;outline:0}
+.search input:focus{border-color:var(--accent)}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;white-space:nowrap}
+.note{background:var(--accent);color:#fff;text-align:center;padding:6px 12px;font-size:.9rem}
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:70px 0}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);margin-bottom:14px}
+.hero p{color:#b9c2d6;max-width:520px;margin-bottom:26px}
+.tag{color:var(--accent);font-weight:700;letter-spacing:.02em}
+.btn{display:inline-block;border:1px solid transparent;border-radius:6px;padding:10px 22px;font-weight:700;background:var(--accent);color:#fff;transition:.2s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}
+.nums{display:flex;gap:36px;margin-top:36px;border-top:1px solid #ffffff22;padding-top:18px}
+.nums strong{display:block;font-size:1.8rem;font-family:'Amiri'}.nums span{color:#9aa6bf;font-size:.85rem}
+.spot{justify-self:center;text-align:center;cursor:pointer}
+.spot .cv{width:240px;margin:auto;transform:rotate(-4deg);transition:.4s}.spot:hover .cv{transform:rotate(0) scale(1.03)}
+.spot small{display:block;margin-top:18px;color:#9aa6bf}
+.cv{aspect-ratio:2/3;position:relative;border-radius:3px 10px 10px 3px;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:inset 9px 0 0 #00000040,0 18px 30px -14px #000a;overflow:hidden}
+.cv:after{content:"";position:absolute;inset:10px 10px 10px 18px;border:1px solid #f1d89a99;pointer-events:none}
+.cv h3{font-size:1.35rem}.cv i{font-style:normal;color:#f1d89a}.cv small{font-size:.75rem;opacity:.85;margin:0}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:34px;padding-top:46px;align-items:start}
+aside{position:sticky;top:86px}
+aside h2{font-size:1.4rem;margin-bottom:10px}
+.cats button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 6px;text-align:start}
+.cats button.on{color:var(--accent);font-weight:700;border-bottom:2px solid var(--accent)}
+.tools{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.tools h2{font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 20px}
+.book{display:flex;flex-direction:column;gap:8px}
+.book .cv{cursor:pointer;transition:.3s}.book .cv:hover{transform:translateY(-8px)}
+.book h4{font-size:1rem;line-height:1.6}.book p{color:var(--muted);font-size:.85rem}
+.row{display:flex;gap:8px;margin-top:auto}.row .btn{flex:1;padding:6px;text-align:center}
+.heart{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:0 12px}.heart.on{color:#d23c55}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:50px}
+.about{margin-top:90px;background:var(--sand);padding:56px 0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.cols h3{font-size:1.4rem;margin-bottom:6px}
+footer{background:var(--navy);color:#b9c2d6;padding:40px 0;text-align:center}
+footer .row{justify-content:center;margin:14px 0}footer .row a{border:1px solid #ffffff33;border-radius:6px;padding:6px 16px}
+.ov{position:fixed;inset:0;z-index:50;background:#050912cc;display:none;align-items:center;justify-content:center;padding:18px}
+.ov.on{display:flex}
+.box{background:var(--card);border-radius:14px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:26px;display:grid;grid-template-columns:190px 1fr;gap:24px}
+.box h2{font-size:1.8rem}.box .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.box .line{color:var(--ink)}
+#reader{padding:0;flex-direction:column;background:var(--bg)}
+.rbar{display:flex;gap:10px;align-items:center;width:100%;padding:8px 12px}.rbar b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#frame{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:820px){
+.bar{flex-wrap:wrap}.search{order:3;max-width:none;flex-basis:100%}.logo{margin-inline-end:auto}
+.hero-in{grid-template-columns:1fr;text-align:center;padding:44px 0}.nums{justify-content:center}
+.layout{grid-template-columns:1fr}aside{position:static;min-width:0}
+.cats{display:flex;overflow-x:auto;gap:8px}.cats button{width:auto;white-space:nowrap;gap:8px}
+.cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}
+.book .cv{padding:18px 12px}.cv h3{font-size:1.05rem}.row{flex-wrap:wrap}
+.box{grid-template-columns:1fr}.box .cv{width:160px;margin:auto}}
 </style>
 </head>
 <body>
+<header><div class="wrap bar">
+  <a class="logo" href="#">كتب <b>الإسلام</b></a>
+  <div class="search"><input id="q" type="search" placeholder="ابحث بعنوان الكتاب أو المؤلف"></div>
+  <button class="ib" id="favTop">♥ <span id="favN">0</span></button>
+  <button class="ib" id="theme" aria-label="الوضع الليلي">◐</button>
+</div></header>
+<div class="note" id="note"></div>
 
-<div class="progress" id="progress"></div>
-
-<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
-
-<header>
-  <div class="wrap nav">
-    <a href="#top" class="brand"><span class="brand-mark">ك</span><span id="siteName">كتب الإسلام</span></a>
-    <nav class="menu" id="menu">
-      <a href="#books">الكتب</a>
-      <a href="#cats">الأقسام</a>
-      <a href="#about">عن الموقع</a>
-      <a href="#contact">تواصل</a>
-    </nav>
-    <button class="icon-btn" id="favHeader" aria-label="favorites" title="المفضلة">♡<span class="fav-count" id="favCount">0</span></button>
-    <button class="icon-btn" id="themeBtn" aria-label="theme" title="الوضع الليلي">🌙</button>
-    <button class="icon-btn burger" id="burger" aria-label="menu">☰</button>
-  </div>
-</header>
-
-<main id="top">
-  <div class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-star"></div>
-    <div class="wrap hero-grid">
-      <div>
-        <div class="bism">بسم الله الرحمن الرحيم</div>
-        <h1>اقرأ، وتعلّم، <em>وتدبّر</em></h1>
-        <p class="lead">مكتبة إسلامية مختارة في القرآن وعلومه والسيرة والفقه والعقيدة والأخلاق، مع كتب للأطفال، وتنزيل مجاني لكل كتاب.</p>
-        <div class="hero-cta">
-          <a href="#books" class="btn btn-gold">تصفّح الكتب</a>
-          <a href="#contact" class="btn btn-glass">اقترح كتاباً</a>
-        </div>
-        <form class="search-hero" onsubmit="event.preventDefault(); document.getElementById('books').scrollIntoView({behavior:'smooth'});">
-          <input id="q" type="search" placeholder="ابحث عن كتاب أو مؤلف...">
-          <button type="submit">بحث</button>
-        </form>
-      </div>
-      <div class="shelf" aria-hidden="true" id="shelf"></div>
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <span class="tag">مكتبة رقمية مجانية</span>
+    <h1>علمٌ نافع،<br>بين يديك في كل وقت</h1>
+    <p>كتب مختارة في العقيدة والفقه والسيرة والأخلاق وعلوم القرآن، تقرؤها داخل الموقع أو تنزّلها على جهازك.</p>
+    <a class="btn" href="#library">ادخل المكتبة</a>
+    <div class="nums">
+      <div><strong id="nBooks">0</strong><span>كتاب</span></div>
+      <div><strong id="nCats">0</strong><span>أقسام</span></div>
+      <div><strong id="nPages">0</strong><span>صفحة</span></div>
     </div>
   </div>
+  <div class="spot" id="spot"></div>
+</div></section>
 
-  <div class="wrap stats">
-    <div class="stat"><strong id="sBooks">0</strong><span>كتاب</span></div>
-    <div class="stat"><strong id="sCats">0</strong><span>تصنيفات</span></div>
-    <div class="stat"><strong id="sFav">0</strong><span>في مفضلتك</span></div>
-    <div class="stat"><strong>24/7</strong><span>وصول دائم</span></div>
-  </div>
-
-  <section id="books" class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">المكتبة</span>
-      <h2>الكتب المختارة</h2>
-      <p>تصفّح حسب التصنيف، أو ابحث بالعنوان أو المؤلف، واحفظ ما يعجبك في المفضلة.</p>
-    </div>
+<main class="wrap layout" id="library">
+  <aside><h2>الأقسام</h2><div class="cats" id="cats"></div></aside>
+  <section>
     <div class="tools">
-      <div class="filters" id="filters"></div>
-      <select class="sort" id="sort" aria-label="sort">
-        <option value="default">الترتيب الافتراضي</option>
+      <h2 id="heading">كل الكتب</h2>
+      <select class="ib" id="sort">
+        <option value="">ترتيب المكتبة</option>
         <option value="title">حسب العنوان</option>
-        <option value="pages">الأقصر أولاً</option>
-        <option value="pagesDesc">الأطول أولاً</option>
+        <option value="short">الأقصر أولاً</option>
       </select>
     </div>
     <div class="grid" id="grid"></div>
   </section>
-
-  <section id="cats" class="wrap">
-    <div class="section-head reveal">
-      <span class="kicker">الأقسام</span>
-      <h2>استكشف حسب اهتمامك</h2>
-    </div>
-    <div class="cats" id="catCards"></div>
-  </section>
-
-  <section id="about" class="wrap about">
-    <div class="reveal">
-      <span class="kicker">عن الموقع</span>
-      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem);font-weight:900;color:var(--primary);margin-bottom:14px">رسالتنا أن يصل العلم النافع إلى كل بيت</h2>
-      <p style="color:var(--muted)">نختار الكتب بعناية، ونرتبها لتسهل على القارئ الوصول إلى ما يحتاجه، مع احترام حقوق المؤلفين والناشرين.</p>
-      <div class="feat">
-        <div class="feat-item"><i>✓</i><div><b>محتوى مختار بعناية</b><span>كل كتاب يُراجع قبل إضافته.</span></div></div>
-        <div class="feat-item"><i>♡</i><div><b>مفضلة محفوظة</b><span>تبقى كتبك المفضلة في متصفحك حتى تعود إليها.</span></div></div>
-        <div class="feat-item"><i>⤓</i><div><b>تنزيل مباشر</b><span>احصل على الكتاب بضغطة واحدة.</span></div></div>
-      </div>
-    </div>
-    <div class="quote-box reveal">
-      <blockquote>﴿ اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ ﴾</blockquote>
-      <cite>سورة العلق</cite>
-    </div>
-  </section>
-
-  <section id="contact" class="wrap">
-    <div class="contact-box reveal">
-      <div class="contact-info">
-        <h3>تواصل معنا</h3>
-        <p>أرسل اقتراحك لإضافة كتاب، أو استفسارك، وسنرد عليك في أقرب وقت.</p>
-      </div>
-      <form class="contact-form" id="form">
-        <input required placeholder="الاسم">
-        <input required type="email" placeholder="البريد الإلكتروني">
-        <textarea required placeholder="رسالتك"></textarea>
-        <button class="btn btn-primary" type="submit">إرسال</button>
-        <div class="toast" id="toast">جزاك الله خيراً، تم استلام رسالتك.</div>
-      </form>
-    </div>
-  </section>
 </main>
 
-<section id="policy" class="wrap" style="padding-top:70px">
-  <div class="section-head reveal"><span class="kicker">معلومات</span><h2>عن الموقع وسياسة الخصوصية</h2></div>
-  <div class="about-text reveal">
-    <h3>عن المكتبة</h3>
-    <p>مكتبة إسلامية رقمية تهدف إلى نشر الكتب النافعة في العقيدة والفقه والتفسير والحديث والسيرة والتاريخ والأخلاق، وكتب للأطفال، مجاناً لكل قارئ. تُختار الكتب بعناية، ويُذكر مؤلفها ومحققها عند الإمكان.</p>
-    <h3>كيف يعمل التنزيل والقراءة؟</h3>
-    <p>زر <b>قراءة</b> يفتح الكتاب داخل الصفحة نفسها، دون تنزيل. أما زر <b>تنزيل</b> فيحفظ ملف الكتاب (PDF) على جهازك، ويمكنك قراءته لاحقاً دون اتصال بالإنترنت.</p>
-    <h3>سياسة الخصوصية</h3>
-    <ul>
-      <li>لا نطلب منك إنشاء حساب، ولا نجمع اسمك أو بريدك دون إذنك.</li>
-      <li>المفضلة وتفضيل الوضع الليلي تُحفظ في متصفحك فقط، ولا تُرسل إلى أي خادم.</li>
-      <li>الموقع مستضاف على GitHub Pages، وقد تسجّل الخدمة بيانات تقنية عامة مثل نوع المتصفح، وذلك وفق سياستها.</li>
-      <li>لا نبيع بياناتك ولا نعرضك على جهات إعلانية.</li>
-      <li>إن أرسلت رسالة من نموذج التواصل، فإنها تُستخدم فقط للرد عليك.</li>
-    </ul>
-    <h3>حقوق النشر</h3>
-    <p>نحرص على نشر الكتب المسموح بنشرها. وإن كنت صاحب حق في كتاب موجود، فتواصل معنا لإزالته فوراً.</p>
-  </div>
-</section>
+<section class="about" id="about"><div class="wrap cols">
+  <div><h3>عن المكتبة</h3><p>مشروع يهدف إلى تقريب الكتاب النافع من كل قارئ، بتنظيم واضح وقراءة مريحة. زر «قراءة» يفتح الكتاب داخل الموقع، وزر «تنزيل» يحفظه على جهازك.</p></div>
+  <div><h3>الخصوصية</h3><p>لا حساب ولا تسجيل. المفضلة والوضع الليلي يُحفظان في متصفحك فقط. الموقع مستضاف على GitHub Pages، وقد تسجّل الخدمة بيانات تقنية وفق سياستها.</p></div>
+  <div><h3>حقوق النشر</h3><p>إن كنت صاحب حق في كتاب منشور هنا، فراسلنا لإزالته. ونرحب باقتراحاتكم لإضافة كتب جديدة.</p></div>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="brand" style="color:#fff"><span class="brand-mark">ك</span><span id="footName">كتب الإسلام</span></div>
-        <p style="margin-top:14px;max-width:360px">مكتبة إسلامية رقمية للقراءة والتنزيل المجاني.</p>
-        <div class="socials" id="socials"></div>
-      </div>
-      <div><h5>روابط</h5><ul><li><a href="#books">الكتب</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#policy">عن الموقع والخصوصية</a></li></ul></div>
-      <div><h5>تواصل</h5><ul><li><a href="#contact">نموذج التواصل</a></li></ul></div>
-    </div>
-    <div class="copy">© كتب الإسلام. جميع الحقوق محفوظة.</div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <div class="serif" style="font-size:1.6rem;color:#fff">كتب الإسلام</div>
+  <p>للتواصل واقتراح الكتب</p>
+  <div class="row" id="social"></div>
+  <small>﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</small>
+</div></footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <button class="icon-btn modal-close" id="modalClose" aria-label="close">✕</button>
-    <div class="modal-cover" id="mCover"></div>
-    <div class="modal-info" id="mInfo"></div>
-  </div>
+<div class="ov" id="modal"><div class="box" id="box"></div></div>
+<div class="ov" id="reader">
+  <div class="rbar"><button class="ib" id="rClose">✕</button><b id="rTitle"></b>
+    <a class="ib" id="rOpen" target="_blank" rel="noopener">فتح</a><a class="btn" id="rDl" download>تنزيل</a></div>
+  <iframe id="frame" title="قارئ الكتاب"></iframe>
 </div>
-
-<div class="reader" id="reader" role="dialog" aria-modal="true">
-  <div class="reader-bar">
-    <button class="icon-btn" id="readerClose" aria-label="close">✕</button>
-    <span class="reader-title" id="readerTitle"></span>
-    <a class="btn btn-primary reader-dl" id="readerDl" href="#" download>⤓ تنزيل</a>
-  </div>
-  <iframe class="reader-frame" id="readerFrame" title="reader"></iframe>
-  <p class="reader-note">إن لم يظهر الكتاب هنا، استخدم زر التنزيل لفتحه.</p>
-</div>
-
-<button class="to-top" id="toTop" aria-label="top">↑</button>
-<div class="flash" id="flash"></div>
 
 <script src="kotob-data.js"></script>
 <script>
-  const D = KOTOB;
-  const KEY_FAV = 'kotob_favs', KEY_THEME = 'kotob_theme';
-  let cat = 'all', q = '', sortBy = 'default', onlyFav = false;
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const visible = () => D.BOOKS.filter(b => b.show);
-  const bg = b => `linear-gradient(160deg, ${b.color[0]}, ${b.color[1]})`;
-  const bookId = b => b.title; // المعرّف لحفظ المفضلة
-  const getFavs = () => { try { return JSON.parse(localStorage.getItem(KEY_FAV)) || []; } catch { return []; } };
-  const setFavs = arr => { try { localStorage.setItem(KEY_FAV, JSON.stringify(arr)); } catch {} };
-  const isFav = b => getFavs().includes(bookId(b));
-  const flash = msg => { const f = $('#flash'); f.textContent = msg; f.classList.add('show'); clearTimeout(flash.t); flash.t = setTimeout(() => f.classList.remove('show'), 2200); };
+const D=KOTOB,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const books=D.BOOKS.filter(b=>b.show);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let favs=load('kotob_favs',[]),cat='all',q='',sort='';
+const catName=k=>D.CATEGORIES[k]?.name||'';
+const cover=b=>`<div class="cv" style="background:linear-gradient(160deg,${esc(b.color[0])},${esc(b.color[1])})">${b.cover?`<img src="${esc(b.cover)}" alt="${esc(b.title)}">`:`<i>۞</i><h3>${esc(b.title)}</h3><small>${esc(b.author)}</small>`}</div>`;
 
-  // روابط التواصل من ملف البيانات
-  const SOCIAL_LABELS = { instagram:'إنستغرام', tiktok:'تيك توك', youtube:'يوتيوب', x:'X', whatsapp:'واتساب', facebook:'فيسبوك' };
-  $('#socials').innerHTML = Object.entries(D.SOCIAL || {}).filter(([k,v]) => v && SOCIAL_LABELS[k]).map(([k,v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${SOCIAL_LABELS[k]}</a>`).join('');
+function drawCats(){
+  const used=Object.keys(D.CATEGORIES).filter(k=>books.some(b=>b.cat===k));
+  const items=[['all','كل الكتب',books.length],...used.map(k=>[k,catName(k),books.filter(b=>b.cat===k).length]),['fav','المفضلة',books.filter(b=>favs.includes(b.title)).length]];
+  $('#cats').innerHTML=items.map(([k,n,c])=>`<button data-cat="${k}" class="${k===cat?'on':''}"><span>${esc(n)}</span><span>${c}</span></button>`).join('');
+  $('#heading').textContent=items.find(i=>i[0]===cat)?.[1]||'المفضلة';
+  $('#favN').textContent=items.at(-1)[2];
+}
+function draw(){
+  drawCats();
+  const t=q.trim().toLowerCase();
+  const list=books.filter(b=>(cat==='all'||(cat==='fav'?favs.includes(b.title):b.cat===cat))&&(b.title+' '+b.author).toLowerCase().includes(t));
+  if(sort==='title')list.sort((a,b)=>a.title.localeCompare(b.title,'ar'));
+  if(sort==='short')list.sort((a,b)=>(a.pages||0)-(b.pages||0));
+  $('#grid').innerHTML=list.length?list.map(b=>{const i=books.indexOf(b);return`<article class="book">
+    <div data-info="${i}">${cover(b)}</div>
+    <h4>${esc(b.title)}</h4><p>${esc(b.author)}${b.pages?' · '+b.pages+' صفحة':''}</p>
+    <div class="row">${b.file?`<button class="btn" data-read="${i}">قراءة</button>`:''}<button class="heart ${favs.includes(b.title)?'on':''}" data-fav="${i}" aria-label="المفضلة">♥</button></div>
+  </article>`}).join(''):'<p class="empty">لا توجد كتب هنا بعد.</p>';
+}
+function info(i){
+  const b=books[i];
+  $('#box').innerHTML=`${cover(b)}<div><span class="tag">${esc(catName(b.cat))}</span><h2>${esc(b.title)}</h2>
+  <p>${esc(b.author)}${b.pages?' · '+b.pages+' صفحة':''}</p><p>${esc(b.desc)}</p>
+  <div class="acts">${b.file?`<button class="btn" data-read="${i}">قراءة</button><a class="btn line" href="${esc(b.file)}" download>تنزيل</a>`:''}
+  <button class="btn line" data-share="${i}">مشاركة</button><button class="btn line" data-close>إغلاق</button></div></div>`;
+  $('#modal').classList.add('on');
+}
+function read(i){
+  const b=books[i];$('#modal').classList.remove('on');
+  $('#rTitle').textContent=b.title;$('#frame').src=b.file;$('#rDl').href=b.file;$('#rOpen').href=b.file;
+  $('#reader').classList.add('on');document.body.style.overflow='hidden';
+}
+function close(){
+  $('#modal').classList.remove('on');$('#reader').classList.remove('on');
+  $('#frame').src='about:blank';document.body.style.overflow='';
+}
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-read],[data-info],[data-fav],[data-cat],[data-share],[data-close]');
+  if(e.target.id==='modal')close();
+  if(!el)return;
+  const d=el.dataset;
+  if(d.read!==undefined)read(+d.read);
+  else if(d.info!==undefined)info(+d.info);
+  else if(d.fav!==undefined){const n=books[+d.fav].title;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];save('kotob_favs',favs);draw()}
+  else if(d.cat!==undefined){cat=d.cat;draw()}
+  else if(d.share!==undefined){const b=books[+d.share],url=location.href.split('#')[0];
+    try{if(navigator.share)await navigator.share({title:b.title,url});else{await navigator.clipboard.writeText(url);el.textContent='تم نسخ الرابط'}}catch{}}
+  else close();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#rClose').onclick=close;
+$('#q').oninput=e=>{q=e.target.value;draw()};
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#library').scrollIntoView()};
+$('#sort').onchange=e=>{sort=e.target.value;draw()};
+$('#favTop').onclick=()=>{cat='fav';draw();$('#library').scrollIntoView()};
+let theme=load('kotob_theme_new',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=theme;
+$('#theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;save('kotob_theme_new',theme)};
 
-  // الشريط والأسماء
-  $('#siteName').textContent = D.siteName;
-  $('#footName').textContent = D.siteName;
-  const notices = D.NOTICES.filter(n => n.show).map(n => `<span>${esc(n.text)}</span>`).join('');
-  $('#tickerTrack').innerHTML = notices;
-
-  // الواجهة ثلاثية الأبعاد
-  $('#shelf').innerHTML = visible().slice(0, 3).map(b => `
-    <div class="shelf-book" style="background:${bg(b)}">
-      <small>${esc(D.CATEGORIES[b.cat]?.name || '')}</small>
-      <span>${esc(b.title)}</span>
-      <small>${esc(b.author)}</small>
-    </div>`).join('');
-
-  // الأقسام
-  $('#catCards').innerHTML = Object.entries(D.CATEGORIES).map(([k, c]) => `
-    <div class="cat reveal" data-go="${k}">
-      <div class="i">${c.icon}</div>
-      <h3>${esc(c.name)}</h3>
-      <p>${visible().filter(b => b.cat === k).length} كتاب</p>
-    </div>`).join('');
-  document.querySelectorAll('[data-go]').forEach(el => el.onclick = () => {
-    cat = el.dataset.go; onlyFav = false; renderFilters(); renderBooks(); $('#books').scrollIntoView({behavior:'smooth'});
-  });
-
-  // الفلاتر
-  function renderFilters() {
-    const favN = visible().filter(isFav).length;
-    const keys = ['all', ...Object.keys(D.CATEGORIES)];
-    $('#filters').innerHTML = keys.map(k => {
-      const n = k === 'all' ? visible().length : visible().filter(b => b.cat === k).length;
-      const label = k === 'all' ? 'الكل' : D.CATEGORIES[k].name;
-      return `<button class="chip ${!onlyFav && k === cat ? 'active' : ''}" data-cat="${k}">${label}<span class="n">${n}</span></button>`;
-    }).join('') + `<button class="chip fav-chip ${onlyFav ? 'active' : ''}" data-fav="1">♥ المفضلة<span class="n">${favN}</span></button>`;
-    document.querySelectorAll('.chip[data-cat]').forEach(c => c.onclick = () => { cat = c.dataset.cat; onlyFav = false; renderFilters(); renderBooks(); });
-    document.querySelector('[data-fav]').onclick = () => { onlyFav = !onlyFav; renderFilters(); renderBooks(); };
-  }
-
-  // الكتب
-  function renderBooks() {
-    const term = q.trim().toLowerCase();
-    let list = visible().filter(b => (cat === 'all' || b.cat === cat) && (!onlyFav || isFav(b)) &&
-      (!term || b.title.toLowerCase().includes(term) || b.author.toLowerCase().includes(term)));
-    if (sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title, 'ar'));
-    if (sortBy === 'pages') list.sort((a, b) => (a.pages || 0) - (b.pages || 0));
-    if (sortBy === 'pagesDesc') list.sort((a, b) => (b.pages || 0) - (a.pages || 0));
-
-    $('#grid').innerHTML = list.length ? list.map(b => {
-      const idx = D.BOOKS.indexOf(b);
-      const inner = b.cover
-        ? `<img src="${esc(b.cover)}" alt="">`
-        : `<span class="ico">${D.CATEGORIES[b.cat]?.icon || '📘'}</span><span class="ttl">${esc(b.title)}</span><small style="font-family:Cairo;font-size:.8rem;opacity:.85">${esc(b.author)}</small>`;
-      return `
-      <div class="card" data-i="${idx}">
-        <div class="card-inner">
-          <div class="cover" style="background:${bg(b)}">${inner}</div>
-          <button class="fav-btn ${isFav(b) ? 'on' : ''}" data-fav-i="${idx}" aria-label="favorite">${isFav(b) ? '♥' : '♡'}</button>
-          <span class="badge">${esc(D.CATEGORIES[b.cat]?.name || '')}</span>
-          <h3>${esc(b.title)}</h3>
-          <span class="by">المؤلف : ${esc(b.author)}${b.pages ? ' · ' + b.pages + ' صفحة' : ''}</span>
-          <span class="desc">${esc(b.desc)}</span>
-          <div class="card-actions">
-            <button class="btn btn-ghost" data-view="${idx}">التفاصيل</button>
-            <button class="btn btn-primary ${b.file ? '' : 'off'}" data-read="${idx}">قراءة</button>
-          </div>
-        </div>
-      </div>`;
-    }).join('') : `<p class="empty">${onlyFav ? 'لم تضف أي كتاب إلى المفضلة بعد.' : 'لا توجد نتائج مطابقة.'}</p>`;
-
-    document.querySelectorAll('.card').forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 60));
-    document.querySelectorAll('[data-view]').forEach(btn => btn.onclick = () => openModal(+btn.dataset.view));
-    document.querySelectorAll('[data-fav-i]').forEach(btn => btn.onclick = () => toggleFav(+btn.dataset.favI, btn));
-    updateStats();
-  }
-
-  // المفضلة
-  function toggleFav(i, btn) {
-    const b = D.BOOKS[i];
-    let favs = getFavs();
-    const on = !favs.includes(bookId(b));
-    favs = on ? [...favs, bookId(b)] : favs.filter(x => x !== bookId(b));
-    setFavs(favs);
-    if (btn) { btn.classList.toggle('on', on); btn.textContent = on ? '♥' : '♡'; btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
-    flash(on ? 'أضيف إلى المفضلة ♥' : 'أزيل من المفضلة');
-    updateStats(); renderFilters();
-    if (onlyFav && !on) renderBooks();
-  }
-  function updateStats() {
-    const favN = getFavs().length;
-    $('#favCount').textContent = favN;
-    $('#favCount').classList.toggle('show', favN > 0);
-    $('#sFav').textContent = favN;
-  }
-
-  // النافذة
-  let modalIdx = null;
-  function openModal(i) {
-    modalIdx = i;
-    const b = D.BOOKS[i];
-    $('#mCover').style.background = bg(b);
-    $('#mCover').innerHTML = b.cover ? `<img src="${esc(b.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` :
-      `<span>${esc(b.title)}</span><small style="font-family:Cairo;font-size:.8rem;opacity:.85">${esc(b.author)}</small>`;
-    $('#mInfo').innerHTML = `
-      <span class="badge">${esc(D.CATEGORIES[b.cat]?.name || '')}</span>
-      <h3 style="margin-top:10px">${esc(b.title)}</h3>
-      <div class="meta">المؤلف : ${esc(b.author)}${b.pages ? ' · ' + b.pages + ' صفحة' : ''}</div>
-      <p>${esc(b.desc)}</p>
-      <div class="modal-actions">
-        <button class="btn btn-primary ${b.file ? '' : 'off'}" data-read="${i}">📖 قراءة</button><a class="btn btn-ghost ${b.file ? '' : 'off'}" href="${esc(b.file || '#')}" target="_blank" rel="noopener" download>⤓ تنزيل</a>
-        <button class="btn btn-ghost" id="mFav">${isFav(b) ? '♥ في المفضلة' : '♡ أضف للمفضلة'}</button>
-        <button class="btn btn-ghost" id="mShare">↗ مشاركة</button>
-      </div>`;
-    $('#mFav').onclick = () => { toggleFav(i, null); $('#mFav').textContent = isFav(b) ? '♥ في المفضلة' : '♡ أضف للمفضلة'; };
-    $('#mShare').onclick = async () => {
-      const data = { title: b.title, text: `${b.title} - ${b.author}`, url: location.href.split('#')[0] + '#books' };
-      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); flash('تم نسخ الرابط'); } }
-      catch {}
-    };
-    $('#modal').classList.add('open');
-  }
-  // القارئ المدمج
-  function openReader(i) {
-    const b = D.BOOKS[i];
-    if (!b || !b.file) return;
-    $('#readerTitle').textContent = b.title;
-    $('#readerDl').href = b.file;
-    $('#readerFrame').src = b.file;
-    $('#reader').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeReader() {
-    $('#reader').classList.remove('open');
-    $('#readerFrame').src = 'about:blank';
-    document.body.style.overflow = '';
-  }
-  $('#readerClose').onclick = closeReader;
-  document.addEventListener('click', e => {
-    const r = e.target.closest('[data-read]');
-    if (r) { e.preventDefault(); openReader(+r.dataset.read); }
-  });
-  const closeModal = () => $('#modal').classList.remove('open');
-  $('#modalClose').onclick = closeModal;
-  $('#modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeReader(); } });
-
-  // البحث والترتيب
-  $('#q').oninput = e => { q = e.target.value; renderBooks(); };
-  $('#sort').onchange = e => { sortBy = e.target.value; renderBooks(); };
-
-  // المفضلة من الهيدر
-  $('#favHeader').onclick = () => { onlyFav = true; renderFilters(); renderBooks(); $('#books').scrollIntoView({behavior:'smooth'}); };
-
-  // الوضع الليلي (محفوظ)
-  function applyTheme(t) { document.documentElement.dataset.theme = t; $('#themeBtn').textContent = t === 'dark' ? '☀️' : '🌙'; }
-  let savedTheme = null; try { savedTheme = localStorage.getItem(KEY_THEME); } catch {}
-  applyTheme(savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-  $('#themeBtn').onclick = () => {
-    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(t); try { localStorage.setItem(KEY_THEME, t); } catch {}
-  };
-
-  $('#burger').onclick = () => $('#menu').classList.toggle('open');
-  $('#form').onsubmit = e => { e.preventDefault(); const t = $('#toast'); t.classList.add('show'); e.target.reset(); setTimeout(() => t.classList.remove('show'), 4000); };
-
-  // شريط التقدم وزر الأعلى
-  addEventListener('scroll', () => {
-    const h = document.documentElement.scrollHeight - innerHeight;
-    $('#progress').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
-    $('#toTop').classList.toggle('show', scrollY > 600);
-  }, { passive: true });
-  $('#toTop').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-
-  // عدادات
-  function countUp(el, target) { let n = 0; const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 110); }
-
-  // الظهور عند التمرير
-  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .15 });
-  function observeReveal() { document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
-
-  // البدء
-  renderFilters();
-  renderBooks();
-  updateStats();
-  countUp($('#sBooks'), visible().length);
-  countUp($('#sCats'), Object.keys(D.CATEGORIES).length);
-  observeReveal();
+const notice=D.NOTICES.find(n=>n.show);
+if(notice)$('#note').textContent=notice.text;else $('#note').remove();
+$('#nBooks').textContent=books.length;
+$('#nCats').textContent=new Set(books.map(b=>b.cat)).size;
+$('#nPages').textContent=books.reduce((s,b)=>s+(b.pages||0),0).toLocaleString('en');
+if(books[0]){$('#spot').innerHTML=`<div data-info="0">${cover(books[0])}<small>كتاب مختار: ${esc(books[0].title)}</small></div>`}
+const names={instagram:'إنستغرام',tiktok:'تيك توك',youtube:'يوتيوب',x:'X',whatsapp:'واتساب',facebook:'فيسبوك'};
+$('#social').innerHTML=Object.entries(D.SOCIAL||{}).filter(([k,v])=>v&&names[k]).map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${names[k]}</a>`).join('');
+draw();
 </script>
 </body>
 </html>
