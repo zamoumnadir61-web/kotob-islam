@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zamoumnadir61-web.github.io/kotob-islam/sitemap.xml
