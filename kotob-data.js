@@ -31,7 +31,7 @@ const KOTOB = {
 
   // روابط التواصل: ضع رابط كل حساب، واتركه "" لإخفائه
   SOCIAL: {
-    instagram: "https://www.instagram.com/nour__2k6/",
+    instagram: "https://www.instagram.com/nour_2k6/",
     tiktok: "",
     youtube: "",
     x: "",
