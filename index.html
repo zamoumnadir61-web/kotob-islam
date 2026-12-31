@@ -73,6 +73,23 @@ footer .row{justify-content:center;margin:14px 0}footer .row a{border:1px solid 
 .cols{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:24px 12px}
 .book .cv{padding:18px 12px}.cv h3{font-size:1.05rem}.row{flex-wrap:wrap}
 .box{grid-template-columns:1fr}.box .cv{width:160px;margin:auto}}
+
+/* ألوان أكثر إشراقاً وواجهة أصغر */
+:root{--bg:#f7fbf8;--card:#fff;--ink:#12261f;--muted:#5a7068;--navy:#0b6b52;--accent:#d98b06;--sand:#e6f4ec;--line:#d5e8de}
+:root[data-theme=dark]{--bg:#0c1815;--card:#142621;--ink:#eef6f2;--muted:#9fb8ae;--navy:#0a4a3a;--accent:#f0a92a;--sand:#17302a;--line:#27453b}
+.hero{background:linear-gradient(135deg,var(--navy),#12956d)}
+.hero-in{padding:26px 0;gap:24px}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem);margin-bottom:6px}
+.hero p{color:#e3f5ec;margin-bottom:14px}
+.hero .tag{color:#ffd978}
+.nums{margin-top:16px;padding-top:10px}.nums strong{font-size:1.4rem}.nums span,.spot small{color:#d5efe3}
+.spot .cv{width:150px}
+.note{color:#1b1402;background:#ffd45e}
+.btn{color:#1b1402;border-radius:99px}
+.btn.line{color:var(--ink)}
+.logo b{color:var(--navy)}:root[data-theme=dark] .logo b{color:var(--accent)}
+.layout{padding-top:26px}
+@media(max-width:820px){.spot{display:none}.hero-in{padding:22px 0}}
 </style>
 </head>
 <body>
